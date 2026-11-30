@@ -483,15 +483,16 @@ const ELECTIVE_COURSES: CurriculumCourse[] = [
 ];
 
 export default function ResourcesPage() {
-  const [certOpen, setCertOpen] = useState<boolean>(true);
-  const [scholarshipOpen, setScholarshipOpen] = useState<boolean>(true);
+  const [certOpen, setCertOpen] = useState<boolean>(false);
+  const [scholarshipOpen, setScholarshipOpen] = useState<boolean>(false);
+  const [curriculumOpen, setCurriculumOpen] = useState<boolean>(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar />
 
-      <main className="max-w-7xl w-full mx-auto px-6 py-10 flex-1 space-y-10">
-        <header>
+      <main className="max-w-7xl w-full mx-auto px-6 py-10 flex-1 space-y-6">
+        <header className="mb-4">
           <p className="text-xs font-bold uppercase tracking-wider text-amber-600">
             Kongju National University • Dept. of Business Administration
           </p>
@@ -499,8 +500,8 @@ export default function ResourcesPage() {
             Student Resources
           </h1>
           <p className="text-slate-600 mt-2">
-            Track certifications, scholarships and funding, and the department
-            curriculum schedule.
+            Click any section below to open track certifications, scholarships
+            and funding, or the department curriculum schedule.
           </p>
         </header>
 
@@ -520,13 +521,12 @@ export default function ResourcesPage() {
               </h2>
             </div>
             <span className="bg-amber-400 text-[#0F2537] text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">
-              {certOpen ? "Hide Certifications ▲" : "Open Certifications ▼"}
+              {certOpen ? "Close ▲" : "Open ▼"}
             </span>
           </button>
 
           {certOpen && (
             <div className="p-6 space-y-8">
-              {/* Official Portals */}
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
                 <h3 className="text-sm font-bold text-[#003876] mb-2.5">
                   Official Testing &amp; Certification Portals
@@ -546,7 +546,6 @@ export default function ResourcesPage() {
                 </div>
               </div>
 
-              {/* Track Certification Tables */}
               {CERT_GROUPS.map((group) => (
                 <div key={group.id} className="space-y-3">
                   <div>
@@ -617,15 +616,12 @@ export default function ResourcesPage() {
               </h2>
             </div>
             <span className="bg-amber-400 text-[#0F2537] text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">
-              {scholarshipOpen
-                ? "Hide Scholarships ▲"
-                : "Open Scholarships ▼"}
+              {scholarshipOpen ? "Close ▲" : "Open ▼"}
             </span>
           </button>
 
           {scholarshipOpen && (
             <div className="p-6 space-y-8">
-              {/* 1. Academic Merit & GPA Scholarships */}
               <div className="space-y-3">
                 <h3 className="text-lg font-bold text-[#003876]">
                   1. Academic Merit &amp; GPA Scholarships (성적우수 및 교내 장학금)
@@ -656,7 +652,6 @@ export default function ResourcesPage() {
                 </div>
               </div>
 
-              {/* 2. Competition & Extracurricular Scholarships */}
               <div className="space-y-3">
                 <h3 className="text-lg font-bold text-[#003876]">
                   2. Competition &amp; Extracurricular Scholarships (공모전 및 비교과 장학금)
@@ -678,7 +673,6 @@ export default function ResourcesPage() {
                 </div>
               </div>
 
-              {/* 3. International Student Scholarships */}
               <div className="space-y-3">
                 <h3 className="text-lg font-bold text-[#003876]">
                   3. International Student Scholarships (외국인 유학생 장학금: TOPIK, GPA, GKS)
@@ -709,7 +703,6 @@ export default function ResourcesPage() {
                 </div>
               </div>
 
-              {/* 4. Responsible Departments & Official Contacts */}
               <div className="space-y-3">
                 <h3 className="text-lg font-bold text-[#003876]">
                   4. Responsible Departments &amp; Official Contacts
@@ -752,102 +745,115 @@ export default function ResourcesPage() {
           )}
         </section>
 
-        {/* 3. Department Curriculum (경영학과(주) 교육과정 편성표) */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-600">
-              Section 03 • Department Curriculum
+        {/* 3. Clickable Department Curriculum Section */}
+        <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setCurriculumOpen((prev) => !prev)}
+            className="w-full px-6 py-5 bg-[#0F2537] text-white flex items-center justify-between text-left hover:bg-[#16344d] transition"
+          >
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                Section 03 • Click to Open / Close
+              </span>
+              <h2 className="text-xl md:text-2xl font-bold mt-0.5">
+                경영학과(주) 교육과정 편성표 (2025학년도 입학자부터 적용)
+              </h2>
+            </div>
+            <span className="bg-amber-400 text-[#0F2537] text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">
+              {curriculumOpen ? "Close ▲" : "Open ▼"}
             </span>
-            <h2 className="text-2xl font-bold text-[#003876] mt-1">
-              경영학과(주) 교육과정 편성표 (2025학년도 입학자부터 적용)
-            </h2>
-          </div>
+          </button>
 
-          {/* 전공필수 (전공기초) */}
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-slate-900">
-              전공필수 (전공기초) — 소계: 1학년 1학기 3, 1학년 2학기 3, 2학년 1학기 6, 2학년 2학기 3, 3학년 1학기 3, 3학년 2학기 6 (합계 24학점)
-            </h3>
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
-              <table className="w-full text-center text-sm border-collapse">
-                <thead className="bg-slate-100 text-slate-800">
-                  <tr>
-                    <th className="p-2.5 text-left font-semibold">과목명</th>
-                    <th className="p-2.5 font-semibold">1-1</th>
-                    <th className="p-2.5 font-semibold">1-2</th>
-                    <th className="p-2.5 font-semibold">2-1</th>
-                    <th className="p-2.5 font-semibold">2-2</th>
-                    <th className="p-2.5 font-semibold">3-1</th>
-                    <th className="p-2.5 font-semibold">3-2</th>
-                    <th className="p-2.5 font-semibold">4-1</th>
-                    <th className="p-2.5 font-semibold">4-2</th>
-                    <th className="p-2.5 font-semibold">계</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {MANDATORY_COURSES.map((c) => (
-                    <tr key={c.courseName} className="hover:bg-slate-50">
-                      <td className="p-2.5 text-left font-medium text-slate-900">
-                        {c.courseName}
-                      </td>
-                      <td className="p-2.5">{c.y1s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y1s2 ?? ""}</td>
-                      <td className="p-2.5">{c.y2s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y2s2 ?? ""}</td>
-                      <td className="p-2.5">{c.y3s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y3s2 ?? ""}</td>
-                      <td className="p-2.5">{c.y4s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y4s2 ?? ""}</td>
-                      <td className="p-2.5 font-semibold">{c.totalCredits}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          {curriculumOpen && (
+            <div className="p-6 space-y-6">
+              {/* 전공필수 (전공기초) */}
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-slate-900">
+                  전공필수 (전공기초) — 소계: 1학년 1학기 3, 1학년 2학기 3, 2학년 1학기 6, 2학년 2학기 3, 3학년 1학기 3, 3학년 2학기 6 (합계 24학점)
+                </h3>
+                <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                  <table className="w-full text-center text-sm border-collapse">
+                    <thead className="bg-slate-100 text-slate-800">
+                      <tr>
+                        <th className="p-2.5 text-left font-semibold">과목명</th>
+                        <th className="p-2.5 font-semibold">1-1</th>
+                        <th className="p-2.5 font-semibold">1-2</th>
+                        <th className="p-2.5 font-semibold">2-1</th>
+                        <th className="p-2.5 font-semibold">2-2</th>
+                        <th className="p-2.5 font-semibold">3-1</th>
+                        <th className="p-2.5 font-semibold">3-2</th>
+                        <th className="p-2.5 font-semibold">4-1</th>
+                        <th className="p-2.5 font-semibold">4-2</th>
+                        <th className="p-2.5 font-semibold">계</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {MANDATORY_COURSES.map((c) => (
+                        <tr key={c.courseName} className="hover:bg-slate-50">
+                          <td className="p-2.5 text-left font-medium text-slate-900">
+                            {c.courseName}
+                          </td>
+                          <td className="p-2.5">{c.y1s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y1s2 ?? ""}</td>
+                          <td className="p-2.5">{c.y2s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y2s2 ?? ""}</td>
+                          <td className="p-2.5">{c.y3s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y3s2 ?? ""}</td>
+                          <td className="p-2.5">{c.y4s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y4s2 ?? ""}</td>
+                          <td className="p-2.5 font-semibold">{c.totalCredits}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
-          {/* 전공선택 (전공핵심. 전공심화) */}
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-slate-900">
-              전공선택 (전공핵심 · 전공심화) — 소계: 1학년 1학기 3, 1학년 2학기 3, 2학년 1학기 12, 2학년 2학기 6, 3학년 1학기 12, 3학년 2학기 9, 4학년 1학기 15, 4학년 2학기 12 (합계 72학점 / 편성 합계 96학점)
-            </h3>
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
-              <table className="w-full text-center text-sm border-collapse">
-                <thead className="bg-slate-100 text-slate-800">
-                  <tr>
-                    <th className="p-2.5 text-left font-semibold">과목명</th>
-                    <th className="p-2.5 font-semibold">1-1</th>
-                    <th className="p-2.5 font-semibold">1-2</th>
-                    <th className="p-2.5 font-semibold">2-1</th>
-                    <th className="p-2.5 font-semibold">2-2</th>
-                    <th className="p-2.5 font-semibold">3-1</th>
-                    <th className="p-2.5 font-semibold">3-2</th>
-                    <th className="p-2.5 font-semibold">4-1</th>
-                    <th className="p-2.5 font-semibold">4-2</th>
-                    <th className="p-2.5 font-semibold">계</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {ELECTIVE_COURSES.map((c) => (
-                    <tr key={c.courseName} className="hover:bg-slate-50">
-                      <td className="p-2.5 text-left font-medium text-slate-900">
-                        {c.courseName}
-                      </td>
-                      <td className="p-2.5">{c.y1s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y1s2 ?? ""}</td>
-                      <td className="p-2.5">{c.y2s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y2s2 ?? ""}</td>
-                      <td className="p-2.5">{c.y3s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y3s2 ?? ""}</td>
-                      <td className="p-2.5">{c.y4s1 ?? ""}</td>
-                      <td className="p-2.5">{c.y4s2 ?? ""}</td>
-                      <td className="p-2.5 font-semibold">{c.totalCredits}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              {/* 전공선택 (전공핵심. 전공심화) */}
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-slate-900">
+                  전공선택 (전공핵심 · 전공심화) — 소계: 1학년 1학기 3, 1학년 2학기 3, 2학년 1학기 12, 2학년 2학기 6, 3학년 1학기 12, 3학년 2학기 9, 4학년 1학기 15, 4학년 2학기 12 (합계 72학점 / 편성 합계 96학점)
+                </h3>
+                <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                  <table className="w-full text-center text-sm border-collapse">
+                    <thead className="bg-slate-100 text-slate-800">
+                      <tr>
+                        <th className="p-2.5 text-left font-semibold">과목명</th>
+                        <th className="p-2.5 font-semibold">1-1</th>
+                        <th className="p-2.5 font-semibold">1-2</th>
+                        <th className="p-2.5 font-semibold">2-1</th>
+                        <th className="p-2.5 font-semibold">2-2</th>
+                        <th className="p-2.5 font-semibold">3-1</th>
+                        <th className="p-2.5 font-semibold">3-2</th>
+                        <th className="p-2.5 font-semibold">4-1</th>
+                        <th className="p-2.5 font-semibold">4-2</th>
+                        <th className="p-2.5 font-semibold">계</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {ELECTIVE_COURSES.map((c) => (
+                        <tr key={c.courseName} className="hover:bg-slate-50">
+                          <td className="p-2.5 text-left font-medium text-slate-900">
+                            {c.courseName}
+                          </td>
+                          <td className="p-2.5">{c.y1s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y1s2 ?? ""}</td>
+                          <td className="p-2.5">{c.y2s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y2s2 ?? ""}</td>
+                          <td className="p-2.5">{c.y3s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y3s2 ?? ""}</td>
+                          <td className="p-2.5">{c.y4s1 ?? ""}</td>
+                          <td className="p-2.5">{c.y4s2 ?? ""}</td>
+                          <td className="p-2.5 font-semibold">{c.totalCredits}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
         </section>
       </main>
 
