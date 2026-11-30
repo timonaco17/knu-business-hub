@@ -1,9 +1,12 @@
 import Link from "next/link";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <Navbar />
+
       {/* Hero Section */}
       <section className="bg-[#0F2537] text-white py-20 px-6">
         <div className="max-w-6xl mx-auto space-y-6">
@@ -22,7 +25,7 @@ export default function HomePage() {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              href="/major"
+              href="/tracks"
               className="bg-amber-400 hover:bg-amber-300 text-[#0F2537] font-bold text-sm px-6 py-3 rounded-xl transition"
             >
               Explore Major Tracks
